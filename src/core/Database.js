@@ -246,7 +246,7 @@ class Database {
                     id: 'admin-user-1',
                     username: 'admin',
                     email: 'admin@demo.com',
-                    password: this.hashPassword('admin123'),
+                    password: this.hashPasswordForDemo('admin123'),
                     role: 'admin',
                     createdAt: new Date('2026-03-27T08:00:00.000Z').toISOString(),
                     updatedAt: new Date('2026-03-27T08:00:00.000Z').toISOString()
@@ -255,7 +255,7 @@ class Database {
                     id: 'user-user-1',
                     username: 'john_doe',
                     email: 'john@demo.com',
-                    password: this.hashPassword('user123'),
+                    password: this.hashPasswordForDemo('user123'),
                     role: 'user',
                     createdAt: new Date('2026-03-27T08:00:00.000Z').toISOString(),
                     updatedAt: new Date('2026-03-27T08:00:00.000Z').toISOString()
@@ -292,6 +292,13 @@ class Database {
             stats[collection] = this.collections[collection].length;
             return stats;
         }, {});
+    }
+
+    /**
+     * Hash password for demo purposes
+     */
+    hashPasswordForDemo(password) {
+        return btoa(password + 'salt');
     }
 }
 

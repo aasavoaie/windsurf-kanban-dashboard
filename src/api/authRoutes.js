@@ -2,13 +2,14 @@ const express = require('express');
 const AuthService = require('../services/AuthService');
 
 const router = express.Router();
+const authService = new AuthService();
 
 // Register new user
 router.post('/register', async (req, res) => {
     try {
         const { username, email, password, role = 'user' } = req.body;
         
-        const user = await AuthService.register({ username, email, password, role });
+        const user = await authService.register({ username, email, password, role });
         
         res.status(201).json({
             success: true,
@@ -28,7 +29,7 @@ router.post('/login', async (req, res) => {
     try {
         const { email, password } = req.body;
         
-        const user = await AuthService.login(email, password);
+        const user = await authService.login(email, password);
         
         res.json({
             success: true,
@@ -48,7 +49,7 @@ router.get('/profile', async (req, res) => {
     try {
         const { userId } = req.query;
         
-        const user = await AuthService.getUserById(userId);
+        const user = await authService.getUserById(userId);
         
         res.json({
             success: true,
@@ -65,7 +66,7 @@ router.get('/profile', async (req, res) => {
 // Admin: Get all users
 router.get('/users', async (req, res) => {
     try {
-        const users = await AuthService.getAllUsers();
+        const users = await authService.getAllUsers();
         
         res.json({
             success: true,
@@ -85,7 +86,7 @@ router.post('/projects/:projectId/users', async (req, res) => {
         const { userId, role = 'user' } = req.body;
         const { projectId } = req.params;
         
-        const assignment = await AuthService.addUserToProject(userId, projectId, role);
+        const assignment = await authService.addUserToProject(userId, projectId, role);
         
         res.status(201).json({
             success: true,
@@ -104,14 +105,17 @@ router.post('/projects/:projectId/users', async (req, res) => {
 router.get('/users/:userId/projects', async (req, res) => {
     try {
         const { userId } = req.params;
+        console.log('[AuthRoutes] Getting projects for user:', userId);
         
-        const projects = await AuthService.getUserProjects(userId);
+        const projects = await authService.getUserProjects(userId);
+        console.log('[AuthRoutes] Projects returned:', projects);
         
         res.json({
             success: true,
             data: projects
         });
     } catch (error) {
+        console.error('[AuthRoutes] Error:', error);
         res.status(500).json({
             success: false,
             error: error.message
@@ -124,7 +128,7 @@ router.delete('/projects/:projectId/users/:userId', async (req, res) => {
     try {
         const { projectId, userId } = req.params;
         
-        await AuthService.removeUserFromProject(userId, projectId);
+        await authService.removeUserFromProject(userId, projectId);
         
         res.json({
             success: true,

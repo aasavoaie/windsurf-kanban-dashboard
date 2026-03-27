@@ -120,12 +120,16 @@ class AuthService {
 
     // Get user's projects
     async getUserProjects(userId) {
+        console.log('[AuthService] Getting projects for user:', userId);
         const assignments = this.db.find('userProjects', { userId });
+        console.log('[AuthService] User assignments:', assignments);
         const projectIds = assignments.map(a => a.projectId);
+        console.log('[AuthService] Project IDs:', projectIds);
         
-        const projects = this.db.find('projects', { 
-            id: { $in: projectIds } 
-        });
+        // Get projects by filtering all projects
+        const allProjects = this.db.find('projects');
+        const projects = allProjects.filter(project => projectIds.includes(project.id));
+        console.log('[AuthService] User projects:', projects);
 
         return projects;
     }
