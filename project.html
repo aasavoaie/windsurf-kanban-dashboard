@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <main>
+            <section class="project-details">
+                <div class="project-header">
+                    <a href="/" class="back-link">← Go Back</a>
+                    <h1 id="projectName">Loading...</h1>
+                    <button id="addTaskBtn" class="btn btn-primary">+ Add Task</button>
+                </div>
+                
+                <div class="project-content">
+                    <div class="project-info">
+                        <h2>Description</h2>
+                        <p id="projectDescription">Loading...</p>
+                    </div>
+                    
+                    <div class="project-meta">
+                        <p id="projectDate">Created: Loading...</p>
+                        <p id="projectStatus">Status: Loading...</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="kanban-board">
+                <div class="kanban-header">
+                    <h2>Tasks</h2>
+                    <div class="kanban-controls">
+                        <button id="addColumnBtn" class="btn btn-secondary">+ Add Column</button>
+                    </div>
+                </div>
+                <div class="kanban-columns" id="kanbanColumns">
+                    <div class="kanban-column" data-status="OPEN">
+                        <div class="column-header">
+                            <h3>OPEN</h3>
+                            <span class="task-count">0</span>
+                            <div class="column-actions">
+                                <button class="delete-column-btn" data-status="OPEN">×</button>
+                            </div>
+                        </div>
+                        <div class="column-content" id="openTasks">
+                            <!-- Tasks will be added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="kanban-column" data-status="TODO">
+                        <div class="column-header">
+                            <h3>TODO</h3>
+                            <span class="task-count">0</span>
+                            <div class="column-actions">
+                                <button class="delete-column-btn" data-status="TODO">×</button>
+                            </div>
+                        </div>
+                        <div class="column-content" id="todoTasks">
+                            <!-- Tasks will be added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="kanban-column" data-status="IN_PROGRESS">
+                        <div class="column-header">
+                            <h3>IN PROGRESS</h3>
+                            <span class="task-count">0</span>
+                            <div class="column-actions">
+                                <button class="delete-column-btn" data-status="IN_PROGRESS">×</button>
+                            </div>
+                        </div>
+                        <div class="column-content" id="inProgressTasks">
+                            <!-- Tasks will be added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="kanban-column" data-status="DONE">
+                        <div class="column-header">
+                            <h3>DONE</h3>
+                            <span class="task-count">0</span>
+                            <div class="column-actions">
+                                <button class="delete-column-btn" data-status="DONE">×</button>
+                            </div>
+                        </div>
+                        <div class="column-content" id="doneTasks">
+                            <!-- Tasks will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Task Creation Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Task</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskTitle">Task Title</label>
+                    <input type="text" id="taskTitle" name="taskTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" name="taskDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taskStatus">Status</label>
+                    <select id="taskStatus" name="taskStatus">
+                        <option value="OPEN">OPEN</option>
+                        <option value="TODO">TODO</option>
+                        <option value="IN_PROGRESS">IN PROGRESS</option>
+                        <option value="DONE">DONE</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Add Column Modal -->
+    <div id="addColumnModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Column</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="addColumnForm">
+                <div class="form-group">
+                    <label for="columnName">Column Name</label>
+                    <input type="text" id="columnName" name="columnName" required placeholder="Enter column name">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Column</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="project.js"></script>
+</body>
+</html>
