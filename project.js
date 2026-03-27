@@ -6,6 +6,7 @@ class ProjectPage {
         this.tasks = [];
         this.projectId = null;
         this.customColumns = [];
+        this.currentUser = null;
         this.init();
     }
 
@@ -16,6 +17,7 @@ class ProjectPage {
 
     init() {
         if (this.projectName) {
+            this.checkAuthentication();
             this.loadProjectDetails();
             this.setupEventListeners();
             this.setupColumnDropEvents();
@@ -25,6 +27,36 @@ class ProjectPage {
             }, 500);
         } else {
             this.showError('No project specified');
+        }
+    }
+
+    checkAuthentication() {
+        const user = JSON.parse(localStorage.getItem('user'));
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        
+        if (!isLoggedIn || !user) {
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        this.currentUser = user;
+        
+        // Show/hide elements based on user role
+        this.updateUIForUserRole();
+    }
+
+    updateUIForUserRole() {
+        const addColumnBtn = document.getElementById('addColumnBtn');
+        const projectTitle = document.getElementById('projectName');
+        
+        if (this.currentUser && this.currentUser.role === 'admin') {
+            // Admin can see and use all features
+            if (addColumnBtn) addColumnBtn.style.display = 'block';
+            if (projectTitle) projectTitle.textContent += ' (Admin Mode)';
+        } else {
+            // Regular users have limited access - hide admin-only features
+            if (addColumnBtn) addColumnBtn.style.display = 'none';
+            if (projectTitle) projectTitle.textContent = this.projectName;
         }
     }
 

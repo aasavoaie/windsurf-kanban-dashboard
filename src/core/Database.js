@@ -6,6 +6,7 @@ class Database {
             projects: [],
             tasks: [],
             users: [],
+            userProjects: [],
             webhooks: []
         };
         this.initializeEventListeners();
@@ -239,7 +240,45 @@ class Database {
 
             this.collections.tasks.push(...mockTasks);
 
-            console.log('[DB] Mock data initialized: Demo Project with 8 tasks created');
+            // Create mock users
+            const mockUsers = [
+                {
+                    id: 'admin-user-1',
+                    username: 'admin',
+                    email: 'admin@demo.com',
+                    password: this.hashPassword('admin123'),
+                    role: 'admin',
+                    createdAt: new Date('2026-03-27T08:00:00.000Z').toISOString(),
+                    updatedAt: new Date('2026-03-27T08:00:00.000Z').toISOString()
+                },
+                {
+                    id: 'user-user-1',
+                    username: 'john_doe',
+                    email: 'john@demo.com',
+                    password: this.hashPassword('user123'),
+                    role: 'user',
+                    createdAt: new Date('2026-03-27T08:00:00.000Z').toISOString(),
+                    updatedAt: new Date('2026-03-27T08:00:00.000Z').toISOString()
+                }
+            ];
+
+            this.collections.users.push(...mockUsers);
+
+            // Create mock user-project assignments
+            const mockAssignments = [
+                {
+                    id: 'assignment-1',
+                    userId: 'user-user-1',
+                    projectId: 'demo-project-123',
+                    role: 'user',
+                    assignedAt: new Date('2026-03-27T09:00:00.000Z').toISOString(),
+                    assignedBy: 'system'
+                }
+            ];
+
+            this.collections.userProjects.push(...mockAssignments);
+
+            console.log('[DB] Mock data initialized: Demo Project with 8 tasks and 2 users created');
         } else {
             console.log('[DB] Mock project already exists, skipping initialization');
         }

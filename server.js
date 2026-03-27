@@ -9,6 +9,7 @@ const database = require('./src/core/Database');
 // Import API routes
 const projectRoutes = require('./src/api/projectRoutes');
 const taskRoutes = require('./src/api/taskRoutes');
+const authRoutes = require('./src/api/authRoutes');
 const webhookRoutes = require('./src/api/webhookRoutes');
 const pollingRoutes = require('./src/api/pollingRoutes');
 const systemRoutes = require('./src/api/systemRoutes');
@@ -29,6 +30,7 @@ app.use(express.static(path.join(__dirname, '.')));
 // API Routes
 app.use('/api/projects', projectRoutes);
 app.use('/api/tasks', taskRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/webhooks', webhookRoutes);
 app.use('/api/polling', pollingRoutes);
 app.use('/api', systemRoutes);
